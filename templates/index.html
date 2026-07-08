@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AquaSafe - Water Quality Checker</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background: #f0f8ff; }
+       .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; }
+        select, button { padding: 10px; width: 100%; margin: 10px 0; }
+       .safe { color: green; font-weight: bold; }
+       .caution { color: orange; font-weight: bold; }
+       .danger { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💧 AquaSafe</h1>
+        <p>Check drinking water quality for any Indian city</p>
+        
+        <form method="POST">
+            <select name="city" required>
+                <option value="">-- Search & Select City --</option>
+                {% for city in cities %}
+                <option value="{{ city }}">{{ city.title() }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Check Water Quality</button>
+        </form>
+
+        {% if result %}
+        <h3>Water Report: {{ result.city }}, {{ result.state }}</h3>
+        <p><b>pH:</b> {{ result.ph }}</p>
+        <p><b>TDS:</b> {{ result.tds }} ppm</p>
+        <p><b>Status:</b> 
+            <span class="{% if 'Safe' in result.status and 'Not' not in result.status %}safe{% elif 'Caution' in result.status %}caution{% else %}danger{% endif %}">
+                {{ result.status }}
+            </span>
+        </p>
+        {% endif %}
+    </div>
+</body>
+</html>
